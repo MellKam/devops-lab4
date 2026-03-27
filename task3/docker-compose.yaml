@@ -1,0 +1,29 @@
+services:
+
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lab4db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend-net
+
+  app:
+    image: alpine
+    command: sh -c "while true; do sleep 3600; done"
+    environment:
+      DATABASE_HOST: db
+    depends_on:
+      - db
+    networks:
+      - backend-net
+
+networks:
+  backend-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
